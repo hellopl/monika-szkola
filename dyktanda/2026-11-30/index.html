@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dyktando 30.11.2026 · Monika szkoła</title>
+<meta name="description" content="Dyktando: Mały wół idzie po łące. Ćwiczenia ó/u, ż/rz, ł/l, ą/ę.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Dyktando 30.11.2026",
+  podtytul: "wół, sójka, jaskółka, półksiężyc",
+
+  dyktando: {
+    zdania: [
+      "Mały wół idzie po łące.",
+      "Sójka siedzi na płocie.",
+      "Jaskółka leci wysoko.",
+      "Na niebie widać półksiężyc.",
+      "Na dywanie leży niebieskie kółko i zielony trójkąt."
+    ],
+    kawalki: [
+      ["Mały wół", "idzie po łące."],
+      ["Sójka siedzi", "na płocie."],
+      ["Jaskółka leci", "wysoko."],
+      ["Na niebie widać", "półksiężyc."],
+      ["Na dywanie leży", "niebieskie kółko", "i zielony trójkąt."]
+    ],
+    podpowiedzi: { "półksiężyc": "piszemy razem" }
+  },
+
+  quiz: {
+    tytul: "Brakujące litery",
+    polecenie: "Jaka litera pasuje?",
+    pytania: [
+      {zdanie:"Mały wół idzie po łące.", wyraz:"Ma_y", odp:"ł", opcje:["ł","l"], zasada:"mały – piszemy ł"},
+      {zdanie:"Mały wół idzie po łące.", wyraz:"w_ł", odp:"ó", opcje:["ó","u"], zasada:"wół – woły: ó wymienia się na o"},
+      {zdanie:"Mały wół idzie po łące.", wyraz:"_ące", odp:"ł", opcje:["ł","l"], zasada:"na łące – bo łąka"},
+      {zdanie:"Mały wół idzie po łące.", wyraz:"ł_ce", odp:"ą", opcje:["ą","ę"], zasada:"łąka – na łące"},
+      {zdanie:"Sójka siedzi na płocie.", wyraz:"S_jka", odp:"ó", opcje:["ó","u"], zasada:"sójka – to ó trzeba zapamiętać"},
+      {zdanie:"Sójka siedzi na płocie.", wyraz:"p_ocie", odp:"ł", opcje:["ł","l"], zasada:"na płocie – bo płot"},
+      {zdanie:"Jaskółka leci wysoko.", wyraz:"Jask_łka", odp:"ó", opcje:["ó","u"], zasada:"jaskółka – to ó trzeba zapamiętać"},
+      {zdanie:"Jaskółka leci wysoko.", wyraz:"Jaskó_ka", odp:"ł", opcje:["ł","l"], zasada:"jaskółka – piszemy ł"},
+      {zdanie:"Na niebie widać półksiężyc.", wyraz:"wida_", odp:"ć", opcje:["ć","ci"], zasada:"na końcu wyrazu piszemy ć, nie „ci”"},
+      {zdanie:"Na niebie widać półksiężyc.", wyraz:"p_łksiężyc", odp:"ó", opcje:["ó","u"], zasada:"pół – połowa: ó wymienia się na o"},
+      {zdanie:"Na niebie widać półksiężyc.", wyraz:"półksi_życ", odp:"ę", opcje:["ę","en","ą"], zasada:"księżyc – słyszymy „en”, a piszemy ę"},
+      {zdanie:"Na niebie widać półksiężyc.", wyraz:"półksię_yc", odp:"ż", opcje:["ż","rz"], zasada:"księżyc – to ż trzeba zapamiętać"},
+      {zdanie:"Na dywanie leży niebieskie kółko i zielony trójkąt.", wyraz:"le_y", odp:"ż", opcje:["ż","rz"], zasada:"po l, ł, r, n piszemy ż"},
+      {zdanie:"Na dywanie leży niebieskie kółko i zielony trójkąt.", wyraz:"k_łko", odp:"ó", opcje:["ó","u"], zasada:"kółko – koło: ó wymienia się na o"},
+      {zdanie:"Na dywanie leży niebieskie kółko i zielony trójkąt.", wyraz:"tr_jkąt", odp:"ó", opcje:["ó","u"], zasada:"trójkąt – troje: ó wymienia się na o"},
+      {zdanie:"Na dywanie leży niebieskie kółko i zielony trójkąt.", wyraz:"trójk_t", odp:"ą", opcje:["ą","ę","on"], zasada:"kąt – kąty: słyszymy „on”, a piszemy ą"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>ó, bo wymienia się na o</h3><ul>
+        <li>w<b class="hl">ó</b>ł – w<b>o</b>ły</li><li>p<b class="hl">ó</b>łksiężyc – p<b>o</b>łowa</li>
+        <li>k<b class="hl">ó</b>łko – k<b>o</b>ło</li><li>tr<b class="hl">ó</b>jkąt – tr<b>o</b>je</li></ul></div>
+      <div class="rule"><h3>ó, które trzeba zapamiętać</h3><ul>
+        <li>s<b class="hl">ó</b>jka</li><li>jask<b class="hl">ó</b>łka</li></ul></div>
+      <div class="rule"><h3>ż, a nie rz</h3><ul>
+        <li>le<b class="hl">ż</b>y – po <b>l, ł, r, n</b> piszemy ż</li><li>półksię<b class="hl">ż</b>yc – zapamiętaj</li></ul></div>
+      <div class="rule"><h3>ł</h3><ul>
+        <li>ma<b class="hl">ł</b>y, wó<b class="hl">ł</b>, kó<b class="hl">ł</b>ko</li><li><b class="hl">ł</b>ące – <b>ł</b>ąka</li>
+        <li>p<b class="hl">ł</b>ocie – p<b>ł</b>ot</li><li>jaskó<b class="hl">ł</b>ka</li></ul></div>
+      <div class="rule"><h3>ą, ę, ć</h3><ul>
+        <li>ł<b class="hl">ą</b>ce – ł<b>ą</b>ka</li><li>trójk<b class="hl">ą</b>t – k<b>ą</b>ty</li>
+        <li>półksi<b class="hl">ę</b>życ</li><li>wida<b class="hl">ć</b> – na końcu ć, nie „ci”</li></ul></div>
+      <div class="rule"><h3>Pamiętaj</h3><ul>
+        <li><b>półksiężyc</b> i <b>trójkąt</b> piszemy razem</li>
+        <li>Zdanie zaczynamy <b>wielką literą</b></li><li>Na końcu zdania stawiamy <b>kropkę</b></li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>

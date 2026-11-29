@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monika szkoła</title>
+<meta name="description" content="Darmowe ćwiczenia do nauki języka polskiego w szkole podstawowej: dyktanda, ortografia, gramatyka, interpunkcja.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="wspolne/szkola.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>Monika szkoła</h1><span class="sub">ćwiczenia do nauki</span></header>
+  <p>Dyktanda i zasady z języka polskiego. Działa na telefonie, tablecie i komputerze. Ćwiczenia czytają zdania na głos i od razu sprawdzają odpowiedzi.</p>
+  <div id="lista"></div>
+  <footer>Ćwiczenia są darmowe i otwarte. Można je dowolnie udostępniać innym uczniom.</footer>
+</main>
+<script src="wspolne/szkola.js"></script>
+<script src="cwiczenia.js"></script>
+<script>Szkola.katalog(document.getElementById("lista"), window.CWICZENIA || []);</script>
+</body>
+</html>

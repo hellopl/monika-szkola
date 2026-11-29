@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samogłoski i spółgłoski · Monika szkoła</title>
+<meta name="description" content="Samogłoski i spółgłoski: zasada, ćwiczenia i ściąga.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Samogłoski i spółgłoski",
+  podtytul: "gramatyka",
+
+  zasada: `
+    <p>W polskim alfabecie są <b>32 litery</b>. Dzielimy je na <b>samogłoski</b> i <b>spółgłoski</b>.</p>
+    <h2>Samogłoski</h2>
+    <p>Samogłoskę możemy śpiewać długo: <i>aaaa</i>, <i>oooo</i>. Jest ich <b>9</b>:</p>
+    <p class="example">a, ą, e, ę, i, o, ó, u, y</p>
+    <h2>Spółgłoski</h2>
+    <p>Wszystkie pozostałe litery to spółgłoski. Jest ich <b>23</b>, na przykład:</p>
+    <p class="example">b, c, ć, d, f, g, h, j, k, l, ł, m, n, ń, p, r, s, ś, t, w, z, ź, ż</p>
+    <h3>Jak liczyć samogłoski w wyrazie?</h3>
+    <p>Czytamy wyraz powoli i szukamy liter z listy samogłosek.</p>
+    <p class="example">m<span class="hl">a</span>m<span class="hl">a</span> – 2 samogłoski · ł<span class="hl">ą</span>k<span class="hl">a</span> – 2 · w<span class="hl">y</span>s<span class="hl">o</span>k<span class="hl">o</span> – 3</p>
+    <p><b>Uwaga:</b> czasem litera <b>i</b> tylko zmiękcza głoskę przed inną samogłoską, np. <i>nie</i>, <i>siano</i>. Wtedy nie liczymy jej jako osobnej samogłoski.</p>`,
+
+  quiz: {
+    tytul: "Ćwiczenie",
+    pytania: [
+      {pytanie:"Litera <b>a</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], powiedz:"a"},
+      {pytanie:"Litera <b>k</b> to…", odp:"spółgłoska", opcje:["samogłoska","spółgłoska"], powiedz:"ka"},
+      {pytanie:"Litera <b>ó</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], zasada:"ó i u brzmią tak samo – obie są samogłoskami"},
+      {pytanie:"Litera <b>m</b> to…", odp:"spółgłoska", opcje:["samogłoska","spółgłoska"], powiedz:"em"},
+      {pytanie:"Litera <b>ę</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], zasada:"ą i ę to też samogłoski"},
+      {pytanie:"Litera <b>y</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], powiedz:"y"},
+      {pytanie:"Litera <b>ł</b> to…", odp:"spółgłoska", opcje:["samogłoska","spółgłoska"], powiedz:"eł"},
+      {pytanie:"Litera <b>ą</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], zasada:"ą i ę to też samogłoski"},
+      {pytanie:"Litera <b>r</b> to…", odp:"spółgłoska", opcje:["samogłoska","spółgłoska"], powiedz:"er"},
+      {pytanie:"Litera <b>u</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], powiedz:"u"},
+      {pytanie:"Która litera jest samogłoską?", odp:"o", opcje:["b","o","t"]},
+      {pytanie:"Która litera jest samogłoską?", odp:"e", opcje:["s","w","e"]},
+      {pytanie:"Która litera jest spółgłoską?", odp:"ż", opcje:["ż","a","y"]},
+      {pytanie:"Ile samogłosek ma wyraz <b>mama</b>?", odp:"2", opcje:["1","2","3","4"], zasada:"m-a-m-a: a, a", powiedz:"mama"},
+      {pytanie:"Ile samogłosek ma wyraz <b>płot</b>?", odp:"1", opcje:["1","2","3","4"], zasada:"p-ł-o-t: o", powiedz:"płot"},
+      {pytanie:"Ile samogłosek ma wyraz <b>łąka</b>?", odp:"2", opcje:["1","2","3","4"], zasada:"ł-ą-k-a: ą, a", powiedz:"łąka"},
+      {pytanie:"Ile samogłosek ma wyraz <b>wysoko</b>?", odp:"3", opcje:["1","2","3","4"], zasada:"w-y-s-o-k-o: y, o, o", powiedz:"wysoko"},
+      {pytanie:"Ile samogłosek ma wyraz <b>jaskółka</b>?", odp:"3", opcje:["1","2","3","4"], zasada:"j-a-s-k-ó-ł-k-a: a, ó, a", powiedz:"jaskółka"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>Samogłoski (9)</h3><ul><li><b>a, ą, e, ę, i, o, ó, u, y</b></li><li>można je śpiewać: aaaa, oooo</li></ul></div>
+      <div class="rule"><h3>Spółgłoski (23)</h3><ul><li>b, c, ć, d, f, g, h, j, k, l, ł, m, n, ń, p, r, s, ś, t, w, z, ź, ż</li></ul></div>
+      <div class="rule"><h3>Pamiętaj</h3><ul><li><b>ą, ę, ó</b> to też samogłoski</li><li>w <i>nie</i>, <i>siano</i> litera <b>i</b> tylko zmiękcza</li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>
