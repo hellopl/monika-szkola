@@ -250,7 +250,8 @@ function buildQuiz(pane, cfg){
       if(q.wyraz) r("q").innerHTML = prompt(q, q.odp, "ok");
       fb.className="feedback ok"; fb.textContent = "Dobrze!" + (q.zasada ? " " + q.zasada : "");
       const say = q.powiedz || quizWordFull(q); if(say) speak([say], 0.8);
-      queue.shift(); done++; stats();
+      // pytanie z pomyłką wraca na koniec kolejki; liczymy je dopiero, gdy już nie wróci
+      queue.shift(); if(!queue.includes(P.indexOf(q))) done++; stats();
       r("next").hidden=false; r("next").focus();
     } else {
       if(!btn.classList.contains("bad")) mistakes++;
