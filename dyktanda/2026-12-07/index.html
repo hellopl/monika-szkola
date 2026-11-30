@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dyktando 7.12.2026 · Monika szkoła</title>
+<meta name="description" content="Dyktando: Zosia ma nowe różowe łóżko z kwiatkami. Ćwiczenia ó/u, ż/rz, ch/h, ł/l.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Dyktando 7.12.2026",
+  podtytul: "łóżko, łódka, gwóźdź, chłód",
+
+  dyktando: {
+    zdania: [
+      "Zosia ma nowe różowe łóżko z kwiatkami.",
+      "Na wodzie płynie łódka.",
+      "Tata Jerzy wbił gwóźdź w deskę.",
+      "Jaś ma ósmy znaczek pocztowy w swojej kolekcji.",
+      "Dziś na dworze panuje chłód."
+    ],
+    kawalki: [
+      ["Zosia ma nowe", "różowe łóżko", "z kwiatkami."],
+      ["Na wodzie", "płynie łódka."],
+      ["Tata Jerzy", "wbił gwóźdź", "w deskę."],
+      ["Jaś ma ósmy", "znaczek pocztowy", "w swojej kolekcji."],
+      ["Dziś na dworze", "panuje chłód."]
+    ]
+  },
+
+  quiz: {
+    tytul: "Brakujące litery",
+    polecenie: "Jaka litera pasuje?",
+    pytania: [
+      {zdanie:"Zosia ma nowe różowe łóżko z kwiatkami.", wyraz:"r_żowe", odp:"ó", opcje:["ó","u"], zasada:"różowy – róża: to ó trzeba zapamiętać"},
+      {zdanie:"Zosia ma nowe różowe łóżko z kwiatkami.", wyraz:"ró_owe", odp:"ż", opcje:["ż","rz"], zasada:"różowy – róża: to ż trzeba zapamiętać"},
+      {zdanie:"Zosia ma nowe różowe łóżko z kwiatkami.", wyraz:"ł_żko", odp:"ó", opcje:["ó","u"], zasada:"łóżko – łoże: ó wymienia się na o"},
+      {zdanie:"Zosia ma nowe różowe łóżko z kwiatkami.", wyraz:"łó_ko", odp:"ż", opcje:["ż","rz"], zasada:"łóżko – łoże: to ż trzeba zapamiętać"},
+      {zdanie:"Na wodzie płynie łódka.", wyraz:"p_ynie", odp:"ł", opcje:["ł","l"], zasada:"płynie – pływać: piszemy ł"},
+      {zdanie:"Na wodzie płynie łódka.", wyraz:"ł_dka", odp:"ó", opcje:["ó","u"], zasada:"łódka – łodzie: ó wymienia się na o"},
+      {zdanie:"Tata Jerzy wbił gwóźdź w deskę.", wyraz:"Je_y", odp:"rz", opcje:["rz","ż"], zasada:"Jerzy – to rz trzeba zapamiętać"},
+      {zdanie:"Tata Jerzy wbił gwóźdź w deskę.", wyraz:"wbi_", odp:"ł", opcje:["ł","l"], zasada:"on wbił, zrobił, był – na końcu piszemy ł"},
+      {zdanie:"Tata Jerzy wbił gwóźdź w deskę.", wyraz:"gw_źdź", odp:"ó", opcje:["ó","u"], zasada:"gwóźdź – gwoździe: ó wymienia się na o"},
+      {zdanie:"Tata Jerzy wbił gwóźdź w deskę.", wyraz:"gwóź_", odp:"dź", opcje:["dź","ć"], zasada:"gwóźdź – gwoździe: słyszymy ć, a piszemy dź"},
+      {zdanie:"Tata Jerzy wbił gwóźdź w deskę.", wyraz:"desk_", odp:"ę", opcje:["ę","e"], zasada:"wbił w co? w deskę – na końcu piszemy ę"},
+      {zdanie:"Jaś ma ósmy znaczek pocztowy w swojej kolekcji.", wyraz:"Ja_", odp:"ś", opcje:["ś","si"], zasada:"na końcu wyrazu piszemy ś, nie „si”"},
+      {zdanie:"Jaś ma ósmy znaczek pocztowy w swojej kolekcji.", wyraz:"_smy", odp:"ó", opcje:["ó","u"], zasada:"ósmy – osiem: ó wymienia się na o"},
+      {zdanie:"Jaś ma ósmy znaczek pocztowy w swojej kolekcji.", wyraz:"kolekc_", odp:"ji", opcje:["ji","ii","i"], zasada:"po c, s, z piszemy -ji: kolekcja – w kolekcji, lekcja – na lekcji"},
+      {zdanie:"Dziś na dworze panuje chłód.", wyraz:"Dzi_", odp:"ś", opcje:["ś","si"], zasada:"na końcu wyrazu piszemy ś, nie „si”"},
+      {zdanie:"Dziś na dworze panuje chłód.", wyraz:"dwo_e", odp:"rz", opcje:["rz","ż"], zasada:"na dworze – dwór: rz wymienia się na r"},
+      {zdanie:"Dziś na dworze panuje chłód.", wyraz:"_łód", odp:"ch", opcje:["ch","h"], zasada:"chłód – to ch trzeba zapamiętać"},
+      {zdanie:"Dziś na dworze panuje chłód.", wyraz:"chł_d", odp:"ó", opcje:["ó","u"], zasada:"chłód – chłodno: ó wymienia się na o"},
+      {zdanie:"Dziś na dworze panuje chłód.", wyraz:"chłó_", odp:"d", opcje:["d","t"], zasada:"chłód – chłodno: słyszymy t, a piszemy d"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>ó, bo wymienia się na o</h3><ul>
+        <li>ł<b class="hl">ó</b>żko – ł<b>o</b>że</li><li>ł<b class="hl">ó</b>dka – ł<b>o</b>dzie</li>
+        <li>gw<b class="hl">ó</b>źdź – gw<b>o</b>ździe</li><li><b class="hl">ó</b>smy – <b>o</b>siem</li>
+        <li>chł<b class="hl">ó</b>d – chł<b>o</b>dno</li></ul></div>
+      <div class="rule"><h3>ó, które trzeba zapamiętać</h3><ul>
+        <li>r<b class="hl">ó</b>żowe – r<b>ó</b>ża</li></ul></div>
+      <div class="rule"><h3>rz i ż</h3><ul>
+        <li>dwo<b class="hl">rz</b>e – dwó<b>r</b>: rz wymienia się na r</li><li>Je<b class="hl">rz</b>y – zapamiętaj</li>
+        <li>ró<b class="hl">ż</b>owe, łó<b class="hl">ż</b>ko – zapamiętaj ż</li></ul></div>
+      <div class="rule"><h3>ch, ł</h3><ul>
+        <li><b class="hl">ch</b>łód – zapamiętaj ch</li>
+        <li><b class="hl">ł</b>óżko, <b class="hl">ł</b>ódka, p<b class="hl">ł</b>ynie</li><li>wbi<b class="hl">ł</b> – on wbił, był, zrobił</li></ul></div>
+      <div class="rule"><h3>Słyszymy inaczej, piszemy inaczej</h3><ul>
+        <li>gwóź<b class="hl">dź</b> – gwoździe</li><li>chłó<b class="hl">d</b> – chłodno</li>
+        <li>desk<b class="hl">ę</b> – w co? w deskę</li><li>kolek<b class="hl">cji</b> – lekcji, Francji</li></ul></div>
+      <div class="rule"><h3>Pamiętaj</h3><ul>
+        <li>Dzi<b class="hl">ś</b>, Ja<b class="hl">ś</b> – na końcu ś, nie „si”</li>
+        <li>Imiona (<b>Zosia</b>, <b>Jerzy</b>, <b>Jaś</b>) piszemy <b>wielką literą</b></li>
+        <li>Na końcu zdania stawiamy <b>kropkę</b></li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>
