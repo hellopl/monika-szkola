@@ -4,6 +4,13 @@
 window.CWICZENIA = [
   {
     kategoria: "dyktanda",
+    tytul: "Dyktando 14.12.2026",
+    opis: "Jesień to piękna pora roku… (ó/u, rz/ż, ch/h, ł/l, ą/ę, ń)",
+    data: "2026-12-14",
+    sciezka: "dyktanda/2026-12-14/"
+  },
+  {
+    kategoria: "dyktanda",
     tytul: "Dyktando 7.12.2026",
     opis: "Zosia ma nowe różowe łóżko… (ó/u, rz/ż, ch/h, ł/l)",
     data: "2026-12-07",

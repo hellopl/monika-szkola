@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dyktando 14.12.2026 · Monika szkoła</title>
+<meta name="description" content="Dyktando: Jesień to piękna pora roku. Ćwiczenia ó/u, rz/ż, ch/h, ł/l, ą/ę, ń/ni.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Dyktando 14.12.2026",
+  podtytul: "jesień, wiewiórka, gałęzie, dynia",
+
+  dyktando: {
+    zdania: [
+      "Jesień to piękna pora roku.",
+      "Z drzew spadają kolorowe liście.",
+      "Wiewiórka skacze po gałęziach.",
+      "Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.",
+      "Kasia ma kolorowy parasol."
+    ],
+    kawalki: [
+      ["Jesień to", "piękna pora roku."],
+      ["Z drzew spadają", "kolorowe liście."],
+      ["Wiewiórka skacze", "po gałęziach."],
+      ["Chłopiec o imieniu Stanisław", "niesie dużą", "pomarańczową dynię."],
+      ["Kasia ma", "kolorowy parasol."]
+    ],
+    podpowiedzi: {
+      "imieniu": "imię – imienia – o imieniu: piszemy „mie”",
+      "piękna": "jaka pora? piękna pora – na końcu a",
+      "roku": "pora roku – rok"
+    }
+  },
+
+  quiz: {
+    tytul: "Brakujące litery",
+    polecenie: "Jaka litera pasuje?",
+    pytania: [
+      {zdanie:"Jesień to piękna pora roku.", wyraz:"Jesi_ń", odp:"e", opcje:["e","o"], zasada:"jesień – jesienny: piszemy ie"},
+      {zdanie:"Jesień to piękna pora roku.", wyraz:"Jesie_", odp:"ń", opcje:["ń","ni"], zasada:"na końcu wyrazu piszemy ń, nie „ni”"},
+      {zdanie:"Jesień to piękna pora roku.", wyraz:"pi_kna", odp:"ę", opcje:["ę","en"], zasada:"piękna – to ę trzeba zapamiętać (jak ręka)"},
+      {zdanie:"Jesień to piękna pora roku.", wyraz:"piękn_", odp:"a", opcje:["a","o"], zasada:"jaka pora? piękna pora"},
+      {zdanie:"Z drzew spadają kolorowe liście.", wyraz:"d_ew", odp:"rz", opcje:["rz","ż"], zasada:"po d piszemy rz"},
+      {zdanie:"Z drzew spadają kolorowe liście.", wyraz:"spad_ją", odp:"a", opcje:["a","o"], zasada:"spadać – spadają"},
+      {zdanie:"Z drzew spadają kolorowe liście.", wyraz:"spadaj_", odp:"ą", opcje:["ą","om"], zasada:"oni spadają – na końcu piszemy ą"},
+      {zdanie:"Z drzew spadają kolorowe liście.", wyraz:"li_cie", odp:"ś", opcje:["ś","si"], zasada:"przed spółgłoską (tu: c) piszemy ś"},
+      {zdanie:"Wiewiórka skacze po gałęziach.", wyraz:"Wiewi_rka", odp:"ó", opcje:["ó","u"], zasada:"wiewiórka – to ó trzeba zapamiętać"},
+      {zdanie:"Wiewiórka skacze po gałęziach.", wyraz:"ska_e", odp:"cz", opcje:["cz","sz"], zasada:"skakać – skacze: k wymienia się na cz"},
+      {zdanie:"Wiewiórka skacze po gałęziach.", wyraz:"ga_ęziach", odp:"ł", opcje:["ł","l"], zasada:"gałąź – gałęzie: piszemy ł"},
+      {zdanie:"Wiewiórka skacze po gałęziach.", wyraz:"gał_ziach", odp:"ę", opcje:["ę","en"], zasada:"gałąź – gałęzie: ą wymienia się na ę"},
+      {zdanie:"Wiewiórka skacze po gałęziach.", wyraz:"gałę_iach", odp:"z", opcje:["z","ź"], zasada:"przed samogłoską piszemy zi, nie ź: gałęziach"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"_łopiec", odp:"Ch", opcje:["Ch","H"], zasada:"chłopiec – to ch trzeba zapamiętać"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"im_eniu", odp:"i", opcje:["i","e"], zasada:"imię – imienia – o imieniu: piszemy „mie”"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"Stanis_aw", odp:"ł", opcje:["ł","l"], zasada:"Stanisław, Bolesław, Wiesław – piszemy ł"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"du_ą", odp:"ż", opcje:["ż","rz"], zasada:"duży – to ż trzeba zapamiętać"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"duż_", odp:"ą", opcje:["ą","om"], zasada:"jaką dynię? dużą – na końcu piszemy ą"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"pomara_czową", odp:"ń", opcje:["ń","ni"], zasada:"przed spółgłoską piszemy ń: pomarańcza"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"pomarańczow_", odp:"ą", opcje:["ą","om"], zasada:"jaką dynię? pomarańczową – na końcu piszemy ą"},
+      {zdanie:"Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.", wyraz:"dyni_", odp:"ę", opcje:["ę","e"], zasada:"niesie co? dynię – na końcu piszemy ę"},
+      {pytanie:"<i>Chłopiec o imieniu Stanisław niesie dużą pomarańczową dynię.</i><br>Czy po słowie <b>Stanisław</b> stawiamy przecinek?", odp:"nie", opcje:["tak","nie"], zasada:"kto niesie? chłopiec o imieniu Stanisław – nie oddzielamy przecinkiem tego, kto coś robi, od tego, co robi"},
+      {zdanie:"Kasia ma kolorowy parasol.", wyraz:"paraso_", odp:"l", opcje:["l","ł"], zasada:"parasol – parasole: piszemy l"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>ó, które trzeba zapamiętać</h3><ul>
+        <li>wiewi<b class="hl">ó</b>rka</li></ul></div>
+      <div class="rule"><h3>rz i ż</h3><ul>
+        <li>d<b class="hl">rz</b>ew – po d piszemy rz</li>
+        <li>du<b class="hl">ż</b>ą – duży: zapamiętaj ż</li></ul></div>
+      <div class="rule"><h3>ch, ł, l</h3><ul>
+        <li><b class="hl">ch</b>łopiec – zapamiętaj ch</li>
+        <li>ga<b class="hl">ł</b>ęziach – gałąź; Stanis<b class="hl">ł</b>aw</li>
+        <li>paraso<b class="hl">l</b> – parasole</li></ul></div>
+      <div class="rule"><h3>ą i ę</h3><ul>
+        <li>spadaj<b class="hl">ą</b> – oni spadają</li><li>du<b>żą</b> pomarańczow<b class="hl">ą</b> – jaką?</li>
+        <li>dyni<b class="hl">ę</b> – niesie co? dynię</li>
+        <li>pi<b class="hl">ę</b>kna, gał<b class="hl">ę</b>ziach – gałąź</li></ul></div>
+      <div class="rule"><h3>ń, ś i „i”</h3><ul>
+        <li>jesie<b class="hl">ń</b> – na końcu ń</li><li>pomara<b class="hl">ń</b>czową – przed spółgłoską ń</li>
+        <li>li<b class="hl">ś</b>cie – przed spółgłoską ś</li><li>gałę<b class="hl">zi</b>ach – przed samogłoską zi</li>
+        <li>i<b class="hl">mie</b>niu – imię, imienia</li></ul></div>
+      <div class="rule"><h3>Pamiętaj</h3><ul>
+        <li>Imiona (<b>Stanisław</b>, <b>Kasia</b>) piszemy <b>wielką literą</b></li>
+        <li><b>Jesień</b> to piękn<b class="hl">a</b> pora – jaka pora? piękna</li>
+        <li>Po <b>Stanisław</b> <b>nie</b> stawiamy przecinka</li>
+        <li>Na końcu zdania stawiamy <b>kropkę</b></li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>
