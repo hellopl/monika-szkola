@@ -3,6 +3,13 @@
 // interpunkcja, czytanie, matematyka, inne.
 window.CWICZENIA = [
   {
+    kategoria: "inne",
+    tytul: "Test semestralny – powtórka",
+    opis: "Czytanie, pełne zdanie, części mowy, liczenie dwójkami, zegar, reszta",
+    data: "2026-12-15",
+    sciezka: "inne/test-semestralny/"
+  },
+  {
     kategoria: "dyktanda",
     tytul: "Dyktando 14.12.2026",
     opis: "Jesień to piękna pora roku… (ó/u, rz/ż, ch/h, ł/l, ą/ę, ń)",

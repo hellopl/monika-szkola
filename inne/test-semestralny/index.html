@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test semestralny – powtórka · Monika szkoła</title>
+<meta name="description" content="Powtórka przed testem semestralnym: czytanie ze zrozumieniem, odpowiedź pełnym zdaniem, rzeczownik, czasownik, przymiotnik, zdanie, liczenie dwójkami, dodawanie, zegar, reszta.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+// Reading passage reused by several questions (text shown to the pupil, Polish).
+const TEKST = `<div class="example">Kasia w sobotę odwiedziła babcię. Razem upiekły pyszne ciasto jabłkowe. Po południu poszły do ogrodu, gdzie podlewały kwiaty.</div>`;
+
+Szkola.start({
+  tytul: "Test semestralny – powtórka",
+  podtytul: "czytanie, części mowy, zdanie, liczby, zegar, pieniądze",
+
+  zasada: `
+    <h2>1. Czytanie ze zrozumieniem</h2>
+    <p>Przeczytaj tekst <b>dwa razy</b>. Odpowiedzi szukaj <b>w tekście</b>, nie zgaduj.</p>
+
+    <h2>2. Odpowiedź pełnym zdaniem</h2>
+    <p>Użyj słów z pytania i dodaj odpowiedź. Zacznij wielką literą, skończ kropką.</p>
+    <p class="example">Gdzie Kasia i babcia podlewały kwiaty?<br>→ <span class="hl">Kasia i babcia podlewały kwiaty</span> w ogrodzie.</p>
+    <p>„W ogrodzie.” to dobra odpowiedź, ale <b>nie</b> jest pełnym zdaniem.</p>
+
+    <h2>3. Części mowy</h2>
+    <p><b>Rzeczownik</b> – odpowiada na pytanie <b>kto? co?</b></p>
+    <p class="example">dziewczynka, kot, ołówek, babcia, kwiaty</p>
+    <p><b>Czasownik</b> – mówi, <b>co ktoś robi</b>: co robi? co robić?</p>
+    <p class="example">tańczy, skacze, czyta, malować, biegać</p>
+    <p><b>Przymiotnik</b> – odpowiada na pytanie <b>jaki? jaka? jakie?</b></p>
+    <p class="example">piękny, wysoki, pyszne, zielona</p>
+    <p>Gdy polecenie mówi „Wybierz <b>wszystkie</b>”, dobrych odpowiedzi może być <b>kilka</b>. Sprawdź każdy wyraz po kolei.</p>
+
+    <h2>4. Zdanie</h2>
+    <p>Zdanie zaczynamy <b>wielką literą</b>, a kończymy <b>kropką</b> (albo ? lub !).</p>
+    <p>Gdy układasz zdanie z wyrazów: najpierw <b>kto?</b>, potem <b>co robi?</b>, potem reszta. Każdego wyrazu używasz <b>tylko raz</b>.</p>
+    <p class="example">czyta / wieczorem / mama / książkę<br>→ Mama czyta książkę wieczorem.</p>
+
+    <h2>5. Liczenie dwójkami</h2>
+    <p>Do każdej liczby dodajemy <b>2</b>.</p>
+    <p class="example">64, 66, 68, <span class="hl">70</span>, 72, 74</p>
+
+    <h2>6. Dodawanie i odejmowanie</h2>
+    <p>Najpierw dziesiątki, potem jedności.</p>
+    <p class="example">38 + 27 = 38 + 20 + 7 = 58 + 7 = <span class="hl">65</span></p>
+
+    <h2>7. Zegar</h2>
+    <p class="example">7:15 – kwadrans <b>po</b> siódmej<br>7:30 – wpół <b>do</b> ósmej<br>6:45 – kwadrans <b>przed</b> siódmą</p>
+    <p>Kwadrans to 15 minut. Pół godziny to 30 minut.</p>
+
+    <h2>8. Ile reszty?</h2>
+    <p>Najpierw dodaj ceny, potem odejmij od tego, ile zapłaciłeś.</p>
+    <p class="example">6 zł + 5 zł = 11 zł<br>20 zł − 11 zł = <span class="hl">9 zł</span> reszty</p>`,
+
+  quiz: {
+    tytul: "Ćwiczenia",
+    polecenie: "Wybierz dobrą odpowiedź",
+    pytania: [
+      // --- czytanie ze zrozumieniem ---
+      {polecenie:"Przeczytaj tekst i odpowiedz", pytanie: TEKST + "Co Kasia robiła razem z babcią?",
+        odp:"Piekły ciasto jabłkowe.", opcje:["Piekły ciasto jabłkowe.","Czytały książkę.","Grały w piłkę.","Poszły do kina."],
+        zasada:"W tekście: „Razem upiekły pyszne ciasto jabłkowe”."},
+      {polecenie:"Przeczytaj tekst i odpowiedz", pytanie: TEKST + "Kiedy Kasia odwiedziła babcię?",
+        odp:"W sobotę.", opcje:["W niedzielę.","W sobotę.","W piątek.","Wieczorem."],
+        zasada:"W tekście: „Kasia w sobotę odwiedziła babcię”."},
+      {polecenie:"Przeczytaj tekst i odpowiedz", pytanie: TEKST + "Dokąd poszły po południu?",
+        odp:"Do ogrodu.", opcje:["Do sklepu.","Do parku.","Do ogrodu.","Do szkoły."],
+        zasada:"W tekście: „Po południu poszły do ogrodu”."},
+      {polecenie:"Przeczytaj tekst i odpowiedz", pytanie: TEKST + "Jakie ciasto upiekły?",
+        odp:"Jabłkowe.", opcje:["Czekoladowe.","Truskawkowe.","Serowe.","Jabłkowe."],
+        zasada:"W tekście: „pyszne ciasto jabłkowe”."},
+      {polecenie:"Odpowiedz pełnym zdaniem", pytanie: TEKST + "Gdzie Kasia i babcia podlewały kwiaty?",
+        odp:"Kasia i babcia podlewały kwiaty w ogrodzie.", opcje:["W ogrodzie.","Kasia i babcia podlewały kwiaty w ogrodzie.","Kwiaty.","W sobotę odwiedziła."],
+        zasada:"Pełne zdanie powtarza słowa z pytania: Kasia i babcia podlewały kwiaty… w ogrodzie."},
+      {polecenie:"Odpowiedz pełnym zdaniem", pytanie: TEKST + "Kogo Kasia odwiedziła w sobotę?",
+        odp:"Kasia w sobotę odwiedziła babcię.", opcje:["Babcię.","W sobotę.","Kasia w sobotę odwiedziła babcię.","Odwiedziła."],
+        zasada:"Pełne zdanie: kto? Kasia – co zrobiła? odwiedziła – kogo? babcię."},
+      {polecenie:"Odpowiedz pełnym zdaniem", pytanie: TEKST + "Co upiekły Kasia i babcia?",
+        odp:"Kasia i babcia upiekły ciasto jabłkowe.", opcje:["Ciasto.","Kasia i babcia upiekły ciasto jabłkowe.","Pyszne jabłkowe.","Razem upiekły."],
+        zasada:"Pełne zdanie: Kasia i babcia upiekły… ciasto jabłkowe."},
+
+      // --- części mowy ---
+      {polecenie:"Wskaż rzeczownik", pytanie:"Który wyraz to <b>rzeczownik</b>? (kto? co?)",
+        odp:"dziewczynka", opcje:["piękny","dziewczynka","skacze","szybko"], zasada:"kto? dziewczynka – to rzeczownik"},
+      {polecenie:"Wskaż rzeczownik", pytanie:"Który wyraz to <b>rzeczownik</b>? (kto? co?)",
+        odp:"kot", opcje:["biegnie","zielony","kot","wesoło"], zasada:"kto? kot – to rzeczownik"},
+      {polecenie:"Wskaż czasownik", pytanie:"Który wyraz to <b>czasownik</b>? (co robi?)",
+        odp:"śpiewa", opcje:["stół","śpiewa","mały","głośno"], zasada:"co robi? śpiewa – to czasownik"},
+      {polecenie:"Wskaż przymiotnik", pytanie:"Który wyraz to <b>przymiotnik</b>? (jaki?)",
+        odp:"żółty", opcje:["pies","czyta","żółty","dom"], zasada:"jaki? żółty – to przymiotnik"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>ołówek</b>", odp:"rzeczownik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"co to jest? ołówek – rzeczownik", powiedz:"ołówek"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>tańczy</b>", odp:"czasownik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"co robi? tańczy – czasownik", powiedz:"tańczy"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>wysoki</b>", odp:"przymiotnik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"jaki? wysoki – przymiotnik", powiedz:"wysoki"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>malować</b>", odp:"czasownik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"co robić? malować – czasownik", powiedz:"malować"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>kwiaty</b>", odp:"rzeczownik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"co to? kwiaty – rzeczownik", powiedz:"kwiaty"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>podlewały</b>", odp:"czasownik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"co robiły? podlewały – czasownik", powiedz:"podlewały"},
+      {polecenie:"Jaka to część mowy?", pytanie:"<b>pyszne</b>", odp:"przymiotnik", opcje:["rzeczownik","czasownik","przymiotnik"], zasada:"jakie? pyszne – przymiotnik", powiedz:"pyszne"},
+
+      // --- zdanie ---
+      {polecenie:"Prawda czy fałsz?", pytanie:"Zdanie „Moja siostra lubi czytać książki.” rozpoczyna się wielką literą i kończy kropką.",
+        odp:"Prawda", opcje:["Prawda","Fałsz"], zasada:"M – wielka litera na początku, kropka na końcu."},
+      {polecenie:"Prawda czy fałsz?", pytanie:"Zdanie „tata czyta gazetę.” rozpoczyna się wielką literą i kończy kropką.",
+        odp:"Fałsz", opcje:["Prawda","Fałsz"], zasada:"„tata” zaczyna się małą literą. Poprawnie: Tata czyta gazetę."},
+      {polecenie:"Ułóż poprawne zdanie", pytanie:"czyta / wieczorem / mama / książkę",
+        odp:"Mama czyta książkę wieczorem.", opcje:["Wieczorem książkę mama czyta.","Książkę wieczorem czyta mama czyta.","Mama czyta książkę wieczorem.","Czyta mama wieczorem książkę czyta."],
+        zasada:"kto? mama – co robi? czyta – co? książkę – kiedy? wieczorem"},
+      {polecenie:"Ułóż poprawne zdanie", pytanie:"pije / kot / mleko",
+        odp:"Kot pije mleko.", opcje:["Pije mleko kot pije.","Kot pije mleko.","Kot mleko.","kot pije mleko"],
+        zasada:"kto? kot – co robi? pije – co? mleko. Wielka litera i kropka."},
+      {polecenie:"Ułóż poprawne zdanie", pytanie:"w / dzieci / parku / bawią się",
+        odp:"Dzieci bawią się w parku.", opcje:["W dzieci parku bawią się.","Dzieci bawią się w parku","dzieci bawią się w parku.","Dzieci bawią się w parku."],
+        zasada:"kto? dzieci – co robią? bawią się – gdzie? w parku. Wielka litera i kropka."},
+
+      // --- liczenie dwójkami ---
+      {polecenie:"Uzupełnij ciąg, licząc dwójkami", pytanie:"64, 66, 68, □, 72, 74", odp:"70", opcje:["70","69","71","73"], zasada:"68 + 2 = 70"},
+      {polecenie:"Uzupełnij ciąg, licząc dwójkami", pytanie:"30, 32, □, 36, 38", odp:"34", opcje:["33","34","35","40"], zasada:"32 + 2 = 34"},
+      {polecenie:"Uzupełnij ciąg, licząc dwójkami", pytanie:"81, 83, 85, □, 89", odp:"87", opcje:["86","87","88","90"], zasada:"85 + 2 = 87"},
+      {polecenie:"Uzupełnij ciąg, licząc dwójkami", pytanie:"96, 94, 92, □, 88", odp:"90", opcje:["91","89","90","93"], zasada:"tu liczymy w dół: 92 − 2 = 90"},
+
+      // --- zadania tekstowe ---
+      {polecenie:"Rozwiąż zadanie", pytanie:"W bibliotece było 38 książek. Dzieci przyniosły jeszcze 27 książek. Ile książek jest teraz w bibliotece?",
+        odp:"65 książek", opcje:["65 książek","75 książek","55 książek","61 książek"], zasada:"38 + 27 = 38 + 20 + 7 = 58 + 7 = 65"},
+      {polecenie:"Rozwiąż zadanie", pytanie:"Na drzewie siedziało 46 wróbli. Przyleciało jeszcze 28 wróbli. Ile wróbli jest teraz na drzewie?",
+        odp:"74 wróble", opcje:["64 wróble","74 wróble","84 wróble","72 wróble"], zasada:"46 + 28 = 46 + 20 + 8 = 66 + 8 = 74"},
+      {polecenie:"Rozwiąż zadanie", pytanie:"W koszyku były 63 jabłka. Dzieci zjadły 25 jabłek. Ile jabłek zostało?",
+        odp:"38 jabłek", opcje:["48 jabłek","42 jabłka","38 jabłek","88 jabłek"], zasada:"63 − 25 = 63 − 20 − 5 = 43 − 5 = 38"},
+
+      // --- zegar ---
+      {polecenie:"Prawda czy fałsz?", pytanie:"Godzina <b>6:45</b> oznacza kwadrans przed siódmą.", odp:"Prawda", opcje:["Prawda","Fałsz"], zasada:"6:45 – do siódmej brakuje 15 minut, czyli kwadransa."},
+      {polecenie:"Prawda czy fałsz?", pytanie:"Godzina <b>9:15</b> oznacza kwadrans przed dziewiątą.", odp:"Fałsz", opcje:["Prawda","Fałsz"], zasada:"9:15 to kwadrans PO dziewiątej. Kwadrans przed dziewiątą to 8:45."},
+      {polecenie:"Która to godzina?", pytanie:"<b>7:15</b>", odp:"kwadrans po siódmej", opcje:["kwadrans po siódmej","kwadrans przed siódmą","wpół do ósmej","kwadrans po ósmej"], zasada:"7:15 – minęło 15 minut po siódmej"},
+      {polecenie:"Która to godzina?", pytanie:"<b>8:30</b>", odp:"wpół do dziewiątej", opcje:["wpół do ósmej","wpół do dziewiątej","kwadrans po ósmej","kwadrans przed dziewiątą"], zasada:"8:30 – pół godziny do dziewiątej, czyli wpół do dziewiątej"},
+      {polecenie:"Która to godzina?", pytanie:"kwadrans przed trzecią", odp:"2:45", opcje:["3:15","2:45","3:45","2:15"], zasada:"do trzeciej brakuje 15 minut: 2:45"},
+
+      // --- pieniądze ---
+      {polecenie:"Rozwiąż zadanie", pytanie:"Zosia kupiła zeszyt za 6 zł i długopis za 5 zł. Zapłaciła 20 zł. Ile otrzymała reszty?",
+        odp:"9 zł", opcje:["10 zł","9 zł","8 zł","11 zł"], zasada:"6 + 5 = 11, a 20 − 11 = 9"},
+      {polecenie:"Rozwiąż zadanie", pytanie:"Tomek kupił bułkę za 3 zł i sok za 4 zł. Zapłacił 10 zł. Ile otrzymał reszty?",
+        odp:"3 zł", opcje:["7 zł","3 zł","4 zł","6 zł"], zasada:"3 + 4 = 7, a 10 − 7 = 3"},
+      {polecenie:"Rozwiąż zadanie", pytanie:"Ola miała 50 zł. Kupiła książkę za 24 zł. Ile pieniędzy jej zostało?",
+        odp:"26 zł", opcje:["34 zł","74 zł","26 zł","36 zł"], zasada:"50 − 24 = 50 − 20 − 4 = 30 − 4 = 26"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>Pełne zdanie</h3><ul>
+        <li>Powtórz słowa z pytania</li><li>Gdzie podlewały kwiaty? → Kasia i babcia podlewały kwiaty <b class="hl">w ogrodzie</b>.</li></ul></div>
+      <div class="rule"><h3>Części mowy</h3><ul>
+        <li><b>rzeczownik</b> – kto? co? (kot, ołówek)</li>
+        <li><b>czasownik</b> – co robi? (tańczy, malować)</li>
+        <li><b>przymiotnik</b> – jaki? (wysoki, pyszne)</li>
+        <li>„Wybierz <b>wszystkie</b>” – może być kilka dobrych</li></ul></div>
+      <div class="rule"><h3>Zdanie</h3><ul>
+        <li>Na początku <b>wielka litera</b></li><li>Na końcu <b>kropka</b></li>
+        <li>Kto? → co robi? → reszta</li></ul></div>
+      <div class="rule"><h3>Liczby</h3><ul>
+        <li>dwójkami: +2 (64, 66, 68, <b class="hl">70</b>)</li>
+        <li>38 + 27: 38 + 20 = 58, 58 + 7 = <b class="hl">65</b></li></ul></div>
+      <div class="rule"><h3>Zegar</h3><ul>
+        <li>:15 – kwadrans <b>po</b></li><li>:30 – wpół <b>do</b></li><li>:45 – kwadrans <b>przed</b></li></ul></div>
+      <div class="rule"><h3>Reszta</h3><ul>
+        <li>1. dodaj ceny: 6 + 5 = 11</li><li>2. odejmij: 20 − 11 = <b class="hl">9 zł</b></li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>
