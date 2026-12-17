@@ -3,6 +3,13 @@
 // interpunkcja, czytanie, matematyka, inne.
 window.CWICZENIA = [
   {
+    kategoria: "dyktanda",
+    tytul: "Dyktando 21.12.2026",
+    opis: "Hania jedzie na hulajnodze… (h/ch, ó/u, ą/ę, ł/l)",
+    data: "2026-12-21",
+    sciezka: "dyktanda/2026-12-21/"
+  },
+  {
     kategoria: "inne",
     tytul: "Test semestralny – powtórka",
     opis: "Czytanie, pełne zdanie, części mowy, liczenie dwójkami, zegar, reszta",

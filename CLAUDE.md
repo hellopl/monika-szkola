@@ -75,6 +75,7 @@ Szkola.start({
     tytul: "Brakujące litery",      // название вкладки
     polecenie: "Jaka litera pasuje?",
     mieszaj: true,                  // перемешивать вопросы (по умолчанию да)
+    mieszajOpcje: true,             // перемешивать варианты ответа при каждом показе (по умолчанию да)
     pytania: [
       // пропуск в слове внутри предложения; "_" = место пропуска
       {zdanie:"Mały wół idzie po łące.", wyraz:"w_ł", odp:"ó", opcje:["ó","u"], zasada:"wół – woły: ó wymienia się na o"},

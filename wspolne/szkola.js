@@ -17,6 +17,8 @@
 (function(){
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
+// Fisher–Yates shuffle; returns a new array.
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KEY = "szkola:" + location.pathname + ":";
 const store = {
@@ -222,7 +224,7 @@ function buildQuiz(pane, cfg){
     }
     return q.pytanie + (fill ? ` <span class="hole ${cls||""}">${esc(fill)}</span>` : "");
   };
-  const start = () => { queue = P.map((_,i)=>i); if(cfg.mieszaj!==false) queue.sort(()=>Math.random()-.5); done=0; mistakes=0; draw(); };
+  const start = () => { queue = P.map((_,i)=>i); if(cfg.mieszaj!==false) queue = shuffle(queue); done=0; mistakes=0; draw(); };
   const stats = () => { r("count").textContent=`Zrobione: ${done} / ${P.length}`; r("score").textContent=`Pomyłki: ${mistakes}`; r("bar").style.width=(done/P.length*100)+"%"; };
   const draw = () => {
     stats();
@@ -236,7 +238,7 @@ function buildQuiz(pane, cfg){
     const q = P[queue[0]]; answered=false;
     body.innerHTML = `<div class="label">${esc(q.polecenie || cfg.polecenie || "Wybierz dobrą odpowiedź")}</div>
       <div class="q-text" data-r="q">${prompt(q)}</div>
-      <div class="opts">${q.opcje.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="opts">${(cfg.mieszajOpcje===false ? q.opcje : shuffle(q.opcje)).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
       <div class="feedback" data-r="fb" aria-live="polite"></div>
       <div class="row"><button class="btn primary" data-r="next" hidden>Dalej →</button></div>`;
     body.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b,q));

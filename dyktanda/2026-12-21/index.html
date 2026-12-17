@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dyktando 21.12.2026 · Monika szkoła</title>
+<meta name="description" content="Dyktando: Hania jedzie na hulajnodze. Ćwiczenia h/ch, ó/u, ą/ę, ł/l.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Dyktando 21.12.2026",
+  podtytul: "hulajnoga, herbata, hipopotam, hotel, historia",
+
+  dyktando: {
+    zdania: [
+      "Hania jedzie na hulajnodze.",
+      "Mama pije herbatę z malinami.",
+      "Nela maluje zielonego hipopotama.",
+      "Henio buduje wielki hotel z klocków.",
+      "Tata Michał opowiada zabawną historię."
+    ],
+    kawalki: [
+      ["Hania jedzie", "na hulajnodze."],
+      ["Mama pije herbatę", "z malinami."],
+      ["Nela maluje", "zielonego hipopotama."],
+      ["Henio buduje", "wielki hotel", "z klocków."],
+      ["Tata Michał opowiada", "zabawną historię."]
+    ],
+    wyroznij: "Ch|ch|[hH]|[óąęłŁśńż]|dz"
+  },
+
+  quiz: {
+    tytul: "Brakujące litery",
+    polecenie: "Jaka litera pasuje?",
+    pytania: [
+      {zdanie:"Hania jedzie na hulajnodze.", wyraz:"_ania", odp:"H", opcje:["H","Ch"], zasada:"Hania – to h trzeba zapamiętać"},
+      {zdanie:"Hania jedzie na hulajnodze.", wyraz:"je_e", odp:"dzi", opcje:["dzi","dź"], zasada:"przed samogłoską piszemy dzi, nie dź"},
+      {zdanie:"Hania jedzie na hulajnodze.", wyraz:"_ulajnodze", odp:"h", opcje:["h","ch"], zasada:"hulajnoga – to h trzeba zapamiętać"},
+      {zdanie:"Hania jedzie na hulajnodze.", wyraz:"hulajno_e", odp:"dz", opcje:["dz","dzi"], zasada:"hulajnoga – na hulajnodze: g wymienia się na dz"},
+      {zdanie:"Mama pije herbatę z malinami.", wyraz:"_erbatę", odp:"h", opcje:["h","ch"], zasada:"herbata – to h trzeba zapamiętać"},
+      {zdanie:"Mama pije herbatę z malinami.", wyraz:"herbat_", odp:"ę", opcje:["ę","e"], zasada:"pije co? herbatę – na końcu piszemy ę"},
+      {zdanie:"Nela maluje zielonego hipopotama.", wyraz:"_ela", odp:"N", opcje:["N","n"], zasada:"imiona piszemy wielką literą"},
+      {zdanie:"Nela maluje zielonego hipopotama.", wyraz:"_ipopotama", odp:"h", opcje:["h","ch"], zasada:"hipopotam – to h trzeba zapamiętać"},
+      {zdanie:"Nela maluje zielonego hipopotama.", wyraz:"hipopotam_", odp:"a", opcje:["a","o"], zasada:"maluje kogo? hipopotama"},
+      {zdanie:"Henio buduje wielki hotel z klocków.", wyraz:"_enio", odp:"H", opcje:["H","Ch"], zasada:"Henio – to h trzeba zapamiętać"},
+      {zdanie:"Henio buduje wielki hotel z klocków.", wyraz:"wielk_", odp:"i", opcje:["i","y"], zasada:"po k piszemy i, nie y: wielki"},
+      {zdanie:"Henio buduje wielki hotel z klocków.", wyraz:"_otel", odp:"h", opcje:["h","ch"], zasada:"hotel – to h trzeba zapamiętać"},
+      {zdanie:"Henio buduje wielki hotel z klocków.", wyraz:"klock_w", odp:"ó", opcje:["ó","u"], zasada:"na końcu -ów piszemy ó: klocków, kotów"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"Mi_ał", odp:"ch", opcje:["ch","h"], zasada:"Michał – to ch trzeba zapamiętać"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"Micha_", odp:"ł", opcje:["ł","l"], zasada:"Michał, Paweł – na końcu ł"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"zabawn_", odp:"ą", opcje:["ą","om"], zasada:"jaką historię? zabawną – na końcu piszemy ą"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"_istorię", odp:"h", opcje:["h","ch"], zasada:"historia – to h trzeba zapamiętać"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"histor_ę", odp:"i", opcje:["i","ji"], zasada:"historia – historię: po r piszemy i, nie „ji”"},
+      {zdanie:"Tata Michał opowiada zabawną historię.", wyraz:"histori_", odp:"ę", opcje:["ę","e"], zasada:"opowiada co? historię – na końcu piszemy ę"}
+    ]
+  },
+
+  sciaga: `
+    <div class="rules">
+      <div class="rule"><h3>h – trzeba zapamiętać</h3><ul>
+        <li><b class="hl">H</b>ania, <b class="hl">H</b>enio</li><li><b class="hl">h</b>ulajnoga, <b class="hl">h</b>erbata</li>
+        <li><b class="hl">h</b>ipopotam, <b class="hl">h</b>otel, <b class="hl">h</b>istoria</li></ul></div>
+      <div class="rule"><h3>ch – trzeba zapamiętać</h3><ul>
+        <li>Mi<b class="hl">ch</b>ał</li></ul></div>
+      <div class="rule"><h3>ó, ł</h3><ul>
+        <li>klock<b class="hl">ó</b>w – na końcu -ów piszemy ó</li>
+        <li>Micha<b class="hl">ł</b> – na końcu ł</li></ul></div>
+      <div class="rule"><h3>ą i ę</h3><ul>
+        <li>herbat<b class="hl">ę</b>, histori<b class="hl">ę</b> – co?</li>
+        <li>zabawn<b class="hl">ą</b> – jaką?</li></ul></div>
+      <div class="rule"><h3>Słyszymy inaczej, piszemy inaczej</h3><ul>
+        <li>hulajno<b class="hl">dz</b>e – hulajnoga</li><li>je<b class="hl">dzi</b>e – przed samogłoską dzi</li>
+        <li>wiel<b class="hl">ki</b> – po k piszemy i</li></ul></div>
+      <div class="rule"><h3>Pamiętaj</h3><ul>
+        <li>Imiona (<b>Hania</b>, <b>Nela</b>, <b>Henio</b>, <b>Michał</b>) piszemy <b>wielką literą</b></li>
+        <li>Na końcu zdania stawiamy <b>kropkę</b></li></ul></div>
+    </div>`
+});
+</script>
+</body>
+</html>
