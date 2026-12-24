@@ -12,11 +12,12 @@
 <main class="wrap">
   <header class="top"><h1>Monika szkoła</h1><span class="sub">ćwiczenia do nauki</span></header>
   <p>Dyktanda i zasady z języka polskiego. Działa na telefonie, tablecie i komputerze. Ćwiczenia czytają zdania na głos i od razu sprawdzają odpowiedzi.</p>
+  <div id="ogrod"></div>
   <div id="lista"></div>
   <footer>Ćwiczenia są darmowe i otwarte. Można je dowolnie udostępniać innym uczniom.</footer>
 </main>
 <script src="wspolne/szkola.js"></script>
 <script src="cwiczenia.js"></script>
-<script>Szkola.katalog(document.getElementById("lista"), window.CWICZENIA || []);</script>
+<script>Szkola.ogrod(document.getElementById("ogrod")); Szkola.katalog(document.getElementById("lista"), window.CWICZENIA || []);</script>
 </body>
 </html>
