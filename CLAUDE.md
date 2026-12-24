@@ -55,7 +55,7 @@ powtorka/index.html            «Mój ogród słów»: повторение сл
 ## Формат данных Szkola.start
 
 Все части необязательны; присутствующие становятся вкладками в порядке
-Zasada → Dyktando → W zeszycie → quiz → Ściąga. Вкладка «W zeszycie» появляется сама, если есть `dyktando`.
+Zasada → Dyktando → W zeszycie → gra → quiz → Ściąga. Вкладка «W zeszycie» появляется сама, если есть `dyktando`.
 
 ```js
 Szkola.start({
@@ -83,6 +83,14 @@ Szkola.start({
       // вопрос с выбором ответа (pytanie — HTML)
       {pytanie:"Litera <b>a</b> to…", odp:"samogłoska", opcje:["samogłoska","spółgłoska"], powiedz:"a"}
     ]
+  },
+
+  gra: {                            // игра «наряди ёлку»: ученик сам выбирает шарик; ошибки не считаются
+    tytul: "Choinka",               // название вкладки
+    polecenie: "Jaka litera pasuje?",
+    pytania: [ /* до 14 вопросов в формате quiz + ikona: "🦛", nagroda: "смешная фраза после ответа" */ ],
+    final: `<h2>…</h2><p>…</p>`,    // поздравление, когда ёлка зажглась
+    powiedz: "…"                    // что сказать вслух в финале
   },
 
   sciaga: `<div class="rules"><div class="rule"><h3>…</h3><ul><li>…</li></ul></div></div>`

@@ -5,6 +5,7 @@
  *   zasada:   "<html>"                         – explanation of the rule
  *   dyktando: { zdania:[...], kawalki:[[...]], podpowiedzi:{word:"..."} }   – also creates the pen-and-paper tab
  *   quiz:     { tytul:"Brakujące litery", pytania:[...] }
+ *   gra:      { pytania:[...], final:"<html>" } – a game: every answer hangs a toy on the Christmas tree
  *   sciaga:   "<html>"                         – cheat sheet
  *
  * A quiz question is one of:
@@ -325,7 +326,7 @@ function buildZeszyt(pane, cfg, words){
 
 /* ---------- one multiple-choice question (quiz and review) ----------
  * A wrong letter is never written into the word: the pupil should only see the correct spelling. */
-function choiceCard(body, q, {label, keepOrder, onMiss, onRight, onNext}){
+function choiceCard(body, q, {label, keepOrder, nextLabel, onMiss, onRight, onNext}){
   const r = n => body.querySelector(`[data-r="${n}"]`);
   const prompt = (fill, cls) => {
     if(!q.wyraz) return q.pytanie;
@@ -338,7 +339,8 @@ function choiceCard(body, q, {label, keepOrder, onMiss, onRight, onNext}){
     <div class="q-text" data-r="q">${prompt()}</div>
     <div class="opts${q.opcje.some(o=>o.length>14)?" long":""}">${(keepOrder ? q.opcje : shuffle(q.opcje)).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
     <div class="feedback" data-r="fb" aria-live="polite"></div>
-    <div class="row"><button class="btn primary" data-r="next" hidden>Dalej →</button></div>`;
+    ${q.nagroda?`<div class="fun" data-r="fun" hidden><span aria-hidden="true">${esc(q.ikona||"")}</span> ${esc(q.nagroda)}</div>`:""}
+    <div class="row"><button class="btn primary" data-r="next" hidden>${esc(nextLabel || "Dalej →")}</button></div>`;
   r("next").onclick = onNext;
   body.querySelectorAll(".opt").forEach(btn => btn.onclick = () => {
     if(answered) return;
@@ -349,6 +351,7 @@ function choiceCard(body, q, {label, keepOrder, onMiss, onRight, onNext}){
       fb.className = "feedback ok"; fb.textContent = "Dobrze!" + (q.zasada ? " " + q.zasada : "");
       const say = q.powiedz || quizWordFull(q); if(say) speak([say], 0.8);
       onRight(!missed);
+      if(r("fun")) r("fun").hidden = false;
       r("next").hidden = false; r("next").focus();
     } else {
       btn.classList.add("bad","shake"); btn.disabled = true;
@@ -356,6 +359,12 @@ function choiceCard(body, q, {label, keepOrder, onMiss, onRight, onNext}){
       onMiss(!missed); missed = true;
     }
   });
+}
+
+/* Garden card behind a question: the whole word, or the question itself when it has no word. */
+function cardOf(q, label, words){
+  const id = q.wyraz ? wordId(quizWordFull(q)) : "p:"+q.pytanie+"|"+q.odp;
+  return {id, data: q.wyraz ? words[id] : {p:{polecenie:q.polecenie||label, pytanie:q.pytanie, odp:q.odp, opcje:q.opcje, zasada:q.zasada, powiedz:q.powiedz}}};
 }
 
 /* ---------- tab: quiz ---------- */
@@ -387,8 +396,7 @@ function buildQuiz(pane, cfg, words, reviewUrl){
         <div class="row"><button class="btn primary" data-r="next">Gram dalej →</button></div>`;
       r("next").onclick = draw; r("next").focus(); return;
     }
-    const i = queue[0], q = P[i], id = q.wyraz ? wordId(quizWordFull(q)) : "p:"+q.pytanie+"|"+q.odp;
-    const data = q.wyraz ? words[id] : {p:{polecenie:q.polecenie||cfg.polecenie, pytanie:q.pytanie, odp:q.odp, opcje:q.opcje, zasada:q.zasada, powiedz:q.powiedz}};
+    const i = queue[0], q = P[i], {id, data} = cardOf(q, cfg.polecenie, words);
     choiceCard(body, q, {label:cfg.polecenie, keepOrder:cfg.mieszajOpcje===false, onNext:draw,
       onMiss(first){ mistakes++; if(first){ garden.miss(id, data); if(!queue.slice(1).includes(i)) queue.push(i); back.add(i); } save(); stats(); },
       // A missed question returns at the end of the queue and counts as done only when it will not come back.
@@ -396,6 +404,44 @@ function buildQuiz(pane, cfg, words, reviewUrl){
   };
   const saved = store.get("quiz", null);
   if(saved && saved.n===P.length && saved.queue.length){ ({queue, done, mistakes} = saved); back = new Set(saved.back); lastBreak = done; draw(); } else start();
+}
+
+/* ---------- tab: game "dress the Christmas tree" ----------
+ * The pupil picks any bauble, answers, and the bauble turns into a toy. Mistakes cost nothing here:
+ * they only send the word to the garden. Up to 14 questions (rows of 2, 3, 4 and 5). */
+const TREE_ROWS = [[2,24],[3,43],[4,61],[5,81]];  // [baubles, y in the 100×108 drawing]
+function buildGra(pane, cfg, words){
+  const P = cfg.pytania, r = n => pane.querySelector(`[data-r="${n}"]`);
+  const spots = TREE_ROWS.flatMap(([n,y]) => Array.from({length:n}, (_,i) => [50+(i-(n-1)/2)*18.5, y/1.08]));
+  let hung = store.get("gra", []).filter(i => i<P.length), lit = false;
+  const tree = fresh => {
+    const all = hung.length===P.length, left = P.length-hung.length;
+    pane.innerHTML = `<div class="verdict ${lit?"good":""}" data-r="msg" aria-live="polite">${lit ? "Choinka świeci! Brawo!" : all ? "Wszystkie zabawki wiszą. Dotknij gwiazdy!" : hung.length ? `Jeszcze ${left} ${plural(left,"bombka","bombki","bombek")}. Którą wybierasz?` : "Wybierz dowolną bombkę!"}</div>
+      <div class="tree${lit?" lit":""}">
+        <svg viewBox="0 0 100 108" aria-hidden="true"><rect class="trunk" x="44" y="88" width="12" height="16" rx="1.5"/>
+          <path class="t4" d="M20 66h60L99 90q-49 7-98 0z"/><path class="t3" d="M28 48h44L93 70q-43 6-86 0z"/><path class="t2" d="M36 29h28L84 51q-34 5-68 0z"/><path class="t1" d="M50 7L77 33q-27 4-54 0z"/></svg>
+        <button class="star" data-r="star" ${all&&!lit?"":"disabled"} aria-label="Zapal gwiazdę">★</button>
+        ${P.map((q,i)=>{ const on = hung.includes(i); return `<button class="bauble${on?" on":""}${i===fresh?" fresh":""}" data-i="${i}" style="left:${spots[i][0]}%;top:${spots[i][1]}%;--d:${i%5*.3}s" aria-label="${on?"Zabawka: "+esc(q.nagroda||""):"Bombka "+(i+1)}">${on?esc(q.ikona||"●"):i+1}</button>`; }).join("")}
+      </div>
+      ${lit ? `<div class="snow" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${(i*7%50)/10}s;--t:${5+i%4}s">❄</i>`).join("")}</div>
+        <div class="final">${cfg.final||""}</div><div class="row"><button class="btn" data-r="again">Ubieram jeszcze raz</button></div>` : ""}`;
+    pane.querySelectorAll(".bauble").forEach(b => b.onclick = () => { const i = +b.dataset.i;
+      if(!hung.includes(i)) return ask(i);
+      if(P[i].nagroda){ r("msg").textContent = P[i].nagroda; speak([P[i].nagroda], 0.85); } });
+    r("star").onclick = () => { lit = true; store.set("quizDone", true); tree(); if(cfg.powiedz) speak([cfg.powiedz], 0.85); };
+    if(lit) r("again").onclick = () => { hung = []; lit = false; store.set("gra", hung); tree(); };
+  };
+  const ask = i => {
+    const q = P[i], {id, data} = cardOf(q, cfg.polecenie, words);
+    // An existing card keeps its own sentence and gaps: a holiday sentence must not replace them.
+    const once = () => garden.load().cards[id] ? undefined : data;
+    pane.innerHTML = '<div class="stack" data-r="body"></div>';
+    choiceCard(r("body"), q, {label:cfg.polecenie, nextLabel:"Wieszam na choince!",
+      onMiss(first){ if(first) garden.miss(id, once()); },
+      onRight(clean){ if(clean) garden.hit(id, q.wyraz ? once() : undefined); hung.push(i); store.set("gra", hung); },
+      onNext(){ tree(i); if(pane.scrollIntoView) pane.scrollIntoView({block:"nearest"}); }});
+  };
+  tree();
 }
 
 /* ---------- review page: due cards from every exercise, mixed ---------- */
@@ -513,19 +559,21 @@ function highlight(s, re){ return esc(s).replace(re, m=>`<span class="hl">${m}</
 function start(cfg){
   const app = document.getElementById("app");
   const hints = {};
-  for(const q of (cfg.quiz && cfg.quiz.pytania) || []) if(q.wyraz && q.zasada){ (hints[quizWordFull(q).toLowerCase()] ||= []).push(q.zasada); }
+  const gaps = [...(cfg.quiz && cfg.quiz.pytania) || [], ...(cfg.gra && cfg.gra.pytania) || []].filter(q => q.wyraz);
+  for(const q of gaps) if(q.zasada){ (hints[quizWordFull(q).toLowerCase()] ||= []).push(q.zasada); }
   for(const [w,h] of Object.entries((cfg.dyktando && cfg.dyktando.podpowiedzi) || {})) (hints[w.toLowerCase()] ||= []).push(h);
 
   // Garden data of every word in this exercise: w – word, z – sentence, q – gap questions, h – hints.
   const words = {};
   const addWord = (w, z) => words[wordId(w)] ||= {w, z, q:[], h:hints[bare(w)] || []};
-  for(const q of (cfg.quiz && cfg.quiz.pytania) || []) if(q.wyraz) addWord(quizWordFull(q), q.zdanie).q.push(q);
+  for(const q of gaps) addWord(quizWordFull(q), q.zdanie).q.push(q);
   for(const z of (cfg.dyktando && cfg.dyktando.zdania) || []) for(const t of z.split(/\s+/)){ const w = t.replace(PUNCT,""); if(w.length>2) addWord(w, z); }
   const root = cfg.powrot || "../../";
 
   const tabs = [];
   if(cfg.zasada) tabs.push(["zasada","Zasada"]);
   if(cfg.dyktando) tabs.push(["dyktando","Dyktando"], ["zeszyt","✎ W zeszycie"]);
+  if(cfg.gra) tabs.push(["gra", cfg.gra.tytul || "Gra"]);
   if(cfg.quiz) tabs.push(["quiz", cfg.quiz.tytul || "Ćwiczenie"]);
   if(cfg.sciaga || cfg.dyktando) tabs.push(["sciaga","Ściąga"]);
 
@@ -538,6 +586,7 @@ function start(cfg){
 
   if(cfg.zasada) pane("zasada").innerHTML = `<div class="prose">${cfg.zasada}</div>`;
   if(cfg.dyktando) { buildDyktando(pane("dyktando"), cfg.dyktando, hints, words, () => { show("zeszyt"); scrollTo(0,0); }); buildZeszyt(pane("zeszyt"), cfg.dyktando, words); }
+  if(cfg.gra) buildGra(pane("gra"), cfg.gra, words);
   if(cfg.quiz) buildQuiz(pane("quiz"), cfg.quiz, words, root + "powtorka/");
   if(cfg.sciaga || cfg.dyktando){
     let h = "";

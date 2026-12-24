@@ -3,6 +3,13 @@
 // interpunkcja, czytanie, matematyka, inne.
 window.CWICZENIA = [
   {
+    kategoria: "inne",
+    tytul: "Ubierz choinkę! Zabawa noworoczna",
+    opis: "Gra: 14 łatwych pytań z jesiennych zadań i wesołe zabawki",
+    data: "2026-12-24",
+    sciezka: "inne/nowy-rok-2027/"
+  },
+  {
     kategoria: "dyktanda",
     tytul: "Dyktando 21.12.2026",
     opis: "Hania jedzie na hulajnodze… (h/ch, ó/u, ą/ę, ł/l)",

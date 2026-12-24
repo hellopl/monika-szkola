@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ubierz choinkę! · Monika szkoła</title>
+<meta name="description" content="Noworoczna gra: odpowiadaj na łatwe pytania z jesiennych zadań i wieszaj zabawki na choince.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../wspolne/szkola.css">
+</head>
+<body>
+<main id="app" class="wrap"></main>
+<script src="../../wspolne/szkola.js"></script>
+<script>
+Szkola.start({
+  tytul: "Ubierz choinkę!",
+  podtytul: "zabawa noworoczna",
+
+  gra: {
+    tytul: "Choinka",
+    polecenie: "Jaka litera pasuje?",
+    pytania: [
+      {zdanie:"Wiewiórka wiesza bombki na choince.", wyraz:"Wiewi_rka", odp:"ó", opcje:["ó","u"], zasada:"wiewiórka – to ó trzeba zapamiętać",
+        ikona:"🐿️", nagroda:"Wiewiórka zjadła jedną bombkę. Myślała, że to orzech!"},
+      {pytanie:"Jest 31 grudnia, godzina <b>23:45</b>. Za ile będzie Nowy Rok?", polecenie:"Popatrz na zegar", odp:"za kwadrans", opcje:["za kwadrans","za pół godziny","za godzinę"], zasada:"do północy brakuje 15 minut, czyli kwadransa",
+        ikona:"⏰", nagroda:"Budzik krzyczy: dryń, dryń! Kto śpi w sylwestra?"},
+      {zdanie:"Hipopotam jedzie na sankach.", wyraz:"_ipopotam", odp:"H", opcje:["H","Ch"], zasada:"hipopotam – to h trzeba zapamiętać",
+        ikona:"🦛", nagroda:"Hipopotam zjechał z górki. Górki już nie ma!"},
+      {zdanie:"Mikołaj pije gorącą herbatę.", wyraz:"_erbatę", odp:"h", opcje:["h","ch"], zasada:"herbata – to h trzeba zapamiętać",
+        ikona:"🎅", nagroda:"Mikołaj zamoczył w herbacie całą brodę!"},
+      {zdanie:"Zima to piękna pora roku.", wyraz:"piękn_", odp:"a", opcje:["a","o"], zasada:"jaka pora? piękna",
+        ikona:"❄️", nagroda:"Płatek śniegu usiadł Ci na nosie. Apsik!"},
+      {pytanie:"Bałwan tańczy na lodzie.<br>Który wyraz to <b>czasownik</b>?", polecenie:"Znajdź czasownik", odp:"tańczy", opcje:["bałwan","tańczy","lodzie"], zasada:"co robi? tańczy",
+        ikona:"⛄", nagroda:"Bałwan zgubił w tańcu nos. Kto widział marchewkę?"},
+      {zdanie:"Na dworze pada śnieg.", wyraz:"dwo_e", odp:"rz", opcje:["rz","ż"], zasada:"na dworze – dwór: rz wymienia się na r",
+        ikona:"🧤", nagroda:"Jedna rękawiczka zawsze się gubi. Ta się znalazła!"},
+      {zdanie:"Pod choinką leży prezent.", wyraz:"le_y", odp:"ż", opcje:["ż","rz"], zasada:"leży – to ż trzeba zapamiętać",
+        ikona:"🎁", nagroda:"W prezencie coś mruczy. Czy to kot?"},
+      {zdanie:"Renifer o imieniu Gucio zjadł marchewkę bałwana.", wyraz:"im_niu", odp:"ie", opcje:["ie","e"], zasada:"imię – imienia – o imieniu",
+        ikona:"🦌", nagroda:"To Gucio zjadł nos bałwana! Teraz udaje, że nic nie wie."},
+      {pytanie:"Elf liczy bombki dwójkami:<br>12, 14, 16, □, 20", polecenie:"Jaka liczba pasuje?", odp:"18", opcje:["17","18","19"], zasada:"16 + 2 = 18",
+        ikona:"🧝", nagroda:"Elf policzył wszystko dwa razy i zasnął na schodach."},
+      {zdanie:"Na niebie świeci złoty półksiężyc.", wyraz:"p_łksiężyc", odp:"ó", opcje:["ó","u"], zasada:"pół – połowa: ó wymienia się na o",
+        ikona:"🌙", nagroda:"Księżyc założył czapkę, bo zmarzły mu rogi."},
+      {pytanie:"Ile samogłosek ma wyraz <b>choinka</b>?", polecenie:"Policz samogłoski", odp:"3", opcje:["2","3","4"], zasada:"ch-o-i-n-k-a: o, i, a", powiedz:"choinka",
+        ikona:"🎶", nagroda:"Zaśpiewaj głośno: oooo, iiii, aaaa! Sąsiad już klaszcze."},
+      {zdanie:"Chłopiec lepi wielkiego bałwana.", wyraz:"_łopiec", odp:"Ch", opcje:["Ch","H"], zasada:"chłopiec – to ch trzeba zapamiętać",
+        ikona:"🛷", nagroda:"Sanki mówią: znowu pod górę? Teraz Wy mnie wieziecie!"},
+      {pytanie:"Czapka z pomponem kosztuje 12 zł. Płacisz 20 zł. Ile dostaniesz reszty?", polecenie:"Policz resztę", odp:"8 zł", opcje:["8 zł","10 zł","12 zł"], zasada:"20 − 12 = 8",
+        ikona:"🍪", nagroda:"Za resztę kupujesz pierniki. Pyszny pomysł!"}
+    ],
+    final: `<h2>Szczęśliwego Nowego Roku 2027!</h2>
+      <p>Pamiętasz mnóstwo rzeczy z tego semestru. Życzymy Ci dużo śniegu, dużo śmiechu i samych szóstek!</p>
+      <p>Dotykaj zabawek na choince, a coś Ci powiedzą.</p>`,
+    powiedz: "Szczęśliwego Nowego Roku!"
+  }
+});
+</script>
+</body>
+</html>
